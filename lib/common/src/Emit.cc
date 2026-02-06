@@ -120,8 +120,9 @@ void Emit::Scan(const std::string& uuid, int rssi, const Peripheral& peripheral)
             txPowerLevel.has_value() ? _n(txPowerLevel.value()) : env.Null());
         
         // Handle optional manufacturerData
-        advertisment.Set(_s("manufacturerData"), 
-            manufacturerData.has_value() ? toBuffer(env, manufacturerData.value()) : Napi::Buffer<uint8_t>::New(env, 0));
+        if (manufacturerData.has_value()) {
+            advertisment.Set(_s("manufacturerData"), toBuffer(env, manufacturerData.value()));
+        }
 
         // Handle optional serviceData
         auto array = Napi::Array::New(env);
